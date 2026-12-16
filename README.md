@@ -36,24 +36,13 @@ Los FITS no se incluyen. Qué formato esperan y de dónde bajar los LOGCUBE de M
 ### Modo recomendado: un archivo de control por objeto
 
 ```bash
-agnfit --nuevo 8615-3701 --z 0.06179544     # crea 8615-3701.fit (todo comentado salvo IFU y REDSHIFT)
-# edita el archivo: PLANTILLA, FWHM_DELGADAS, VENTANA_HB, PARAM ..., MASCARA ...
+agnfit --nuevo 8615-3701 --z 0.06179544     # crea 8615-3701.fit
+# edita el archivo
 agnfit 8615-3701.fit                        # ajusta; escribe ajustes/8615-3701_mejor.fit
 agnfit *.fit                                # varios objetos
 ```
 
-Ejemplo de archivo en [`examples/8615-3701.fit`](examples/8615-3701.fit). Fragmento:
-
-```
-IFU       = 8615-3701
-REDSHIFT  = 0.06179544
-PLANTILLA = dos_anchas
-PARAM  fwhm_b0  inicial=3500  min=1500  max=6000
-PARAM  dv_n     fijo=0
-MASCARA 5020 5030
-```
-
-Cada error de sintaxis se reporta con su número de línea y una sugerencia (`¿Quisiste decir: FWHM_DELGADAS?`).
+Ejemplo de archivo en [`examples/8615-3701.fit`](examples/8615-3701.fit). Cada error de sintaxis se reporta con su número de línea y una sugerencia (`¿Quisiste decir: FWHM_DELGADAS?`).
 
 ### Modo por lotes
 
