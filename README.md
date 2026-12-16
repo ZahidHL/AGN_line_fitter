@@ -14,7 +14,7 @@ A partir de un espectro 1D integrado de la región nuclear y del LOGCUBE origina
 - **Modo automático**: prueba plantillas de la más simple a la más compleja y se queda con la primera aceptable.
 - **Diagnóstico**: parámetros pegados a sus cotas, residuales con estructura, error de entrada mal estimado, etc., con una sección «Qué probar».
 - **Flujo de trabajo iterativo**: un archivo `<IFU>.fit` por objeto; el mejor ajuste se guarda como un nuevo `.fit` que sirve de punto de partida para el siguiente intento.
-- **Salidas**: figura PNG, `*_parametros.json` (legible, con unidades), `*_detalle_tecnico.json` (reproducibilidad) y `resultados.csv` (una fila por objeto).
+- **Salidas**: figura PNG, `*_parametros.json` (con unidades), `*_detalle_tecnico.json` (reproducibilidad) y `resultados.csv` (una fila por objeto).
 
 ## Instalación
 
