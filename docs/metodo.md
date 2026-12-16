@@ -34,18 +34,18 @@ Los errores de los parámetros salen de la covarianza del ajuste (escalada por $
 | FWHM ancha de $H\alpha / H\beta$ | FWHM del perfil compuesto de las anchas, corregido en cuadratura por la resolución instrumental |
 | Distancia de luminosidad | aproximación analítica (Sulentic et al. 2006), `H0 = 70` |
 | $\lambda L_{5100}$ | continuo ajustado a $5100 \AA$ |
-| Masa del agujero negro (VP06) | Vestergaard & Peterson (2006): $`log M = 6.91 + log[(FWHM_H\beta / 10^3)^2 (\lambda L_{5100} / 10^44)^0.5]`$ |
+| Masa del agujero negro (VP06) | Vestergaard & Peterson (2006): $`log M = 6.91 + log[(FWHM_{H\beta} / 10^3)^2 (\lambda L_{5100} / 10^{44})^{0.5}]`$ |
 | Masa del agujero negro (GH05) | Greene & Ho (2005), con la FWHM y la luminosidad de Hα |
 | FWHM de $H\beta$ si la $H\beta$ ancha no es significativa | relación empírica con la FWHM de Hα (`derivados.fwhm_hb_desde_ha`) |
 | $L_{bol}$ | a partir de L[O III] con una corrección bolométrica por intervalos |
-| Razón de Eddington | `$L_bol / (1.5 \times 10^38 M)$` |
+| Razón de Eddington | $`L_bol / (1.5 \times 10^{38} M)`$ |
 
 ## 5. Puntos por verificar
 
 Estas relaciones se marcaron en el código como pendientes de contrastar con su fuente original; revísalas antes de usar los resultados en una publicación:
 
 - La **corrección bolométrica de [O III]** por intervalos de luminosidad (atribuida a Lamastra et al. 2009; `derivados.correccion_bolometrica_oiii`).
-- Los **coeficientes de la relación FWHM($H\beta$)–FWHM($H\alpha$)** (`a = 1.16 \times 10^3$`, `$b = 0.99`).
+- Los **coeficientes de la relación FWHM($H\beta$)–FWHM($H\alpha$)** $(`a = 1.16 \times 10^3`, `b = 0.99`)$.
 - El **exponente de $\lambda L_{5100}$ en VP06** (`exp_L_vp06`): VP06 publica 0.50; el valor es configurable.
 - La corrección por **covarianza entre spaxels** (`factor_covarianza`) es un factor global, no una propagación rigurosa de la covarianza del cubo.
 
