@@ -15,7 +15,7 @@ Descripción de lo que hace `agnfit`, tal como está implementado en `src/agnfit
 Ajuste **conjunto** de Hβ y Hα por mínimos cuadrados (`scipy.optimize.least_squares`, con varios reinicios).
 
 - **Continuo**: polinomio (por defecto grado 1), ley de potencia, constante o anclado en dos puntos.
-- **Líneas delgadas** (Hβ, [O III] λλ4959,5007, Hα, [N II] λλ6548,6584, [S II] λλ6716,6731, [O I] λλ6300,6364): un FWHM y un desplazamiento en velocidad comunes. Cocientes de dobletes fijos: [O III] 5007/4959 = 2.98, [N II] 6584/6548 = 3.05, [O I] 6300/6364 = 3.05. Hα/Hβ delgadas libre entre 2.7 y 4.5 (caso B = 2.86). Opcionalmente una 2ª componente delgada (viento / emisión extendida), con FWHM mayor que la 1ª y tope de 800 km/s.
+- **Líneas delgadas** ($H\beta$, $[O III] \lambda\,\lambda\,4959, 5007$, [O III] λλ4959,5007, Hα, [N II] λλ6548,6584, [S II] λλ6716,6731, [O I] λλ6300,6364): un FWHM y un desplazamiento en velocidad comunes. Cocientes de dobletes fijos: [O III] 5007/4959 = 2.98, [N II] 6584/6548 = 3.05, [O I] 6300/6364 = 3.05. Hα/Hβ delgadas libre entre 2.7 y 4.5 (caso B = 2.86). Opcionalmente una 2ª componente delgada (viento / emisión extendida), con FWHM mayor que la 1ª y tope de 800 km/s.
 - **Líneas anchas**: 1–3 componentes (gaussianas o lorentzianas), **el mismo número en Hα y Hβ**; Hα/Hβ ancha libre entre 2 y 10, con `F(Hβ_b) = F(Hα_b)/r_b`.
 - **FeII** (opcional): plantilla empírica del usuario, ensanchada con una gaussiana y desplazada en velocidad.
 
@@ -23,9 +23,9 @@ Plantillas disponibles como punto de partida: `comun`, `comun_2delgadas`, `dos_a
 
 ## 3. Calidad (`ajuste.evaluar_calidad`)
 
-Un ajuste es *aceptable* si ${\chi}^2_{red} \leq 2$, no hay parámetros críticos (FWHM, desplazamientos) pegados a sus cotas y la autocorrelación lag-1 de los residuales es ≤ 0.25. Además se avisa de: píxeles con |residual| > 3σ, error de entrada subestimado o sobreestimado (comparando con el ruido pixel a pixel), anchas poco significativas (F/σ < 3) y falta de convergencia. `reporte.py` traduce estos avisos en sugerencias de «qué probar».
+Un ajuste es *aceptable* si ${\chi}^2_{red} \leq 2$, no hay parámetros críticos (FWHM, desplazamientos) pegados a sus cotas y la autocorrelación lag-1 de los residuales es $\laq 0.25$. Además se avisa de: píxeles con |residual| > 3$\sigma$, error de entrada subestimado o sobreestimado (comparando con el ruido pixel a pixel), anchas poco significativas $(F/\sigma < 3)$ y falta de convergencia. `reporte.py` traduce estos avisos en sugerencias de «qué probar».
 
-Los errores de los parámetros salen de la covarianza del ajuste (escalada por χ²_red si es > 1); los de las magnitudes derivadas, de un muestreo Monte Carlo de esa covarianza.
+Los errores de los parámetros salen de la covarianza del ajuste (escalada por ${\chi}^2_{red}$ si es $> 1$); los de las magnitudes derivadas, de un muestreo Monte Carlo de esa covarianza.
 
 ## 4. Magnitudes derivadas (`derivados.py`)
 
