@@ -20,7 +20,7 @@ A partir de un espectro 1D integrado de la región nuclear y del LOGCUBE origina
 
 ```bash
 git clone https://github.com/<tu-usuario>/AGN_line_fitter.git
-cd agnfit
+cd AGN_line_fitter
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -e .            # añade ".[dev]" si quieres correr los tests
 ```
