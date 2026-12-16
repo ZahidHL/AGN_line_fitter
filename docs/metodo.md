@@ -15,27 +15,17 @@ Descripción de lo que hace `agnfit`, tal como está implementado en `src/agnfit
 Ajuste **conjunto** de Hβ y Hα por mínimos cuadrados (`scipy.optimize.least_squares`, con varios reinicios).
 
 - **Continuo**: polinomio (por defecto grado 1), ley de potencia, constante o anclado en dos puntos.
-- **Líneas delgadas** (Hβ, [O III] λλ4959,5007, Hα, [N II] λλ6548,6584, [S II] λλ6716,6731, [O I] λλ6300,6364):
-  un FWHM y un desplazamiento en velocidad comunes. Cocientes de dobletes fijos: [O III] 5007/4959 = 2.98,
-  [N II] 6584/6548 = 3.05, [O I] 6300/6364 = 3.05. Hα/Hβ delgadas libre entre 2.7 y 4.5 (caso B = 2.86).
-  Opcionalmente una 2ª componente delgada (viento / emisión extendida), con FWHM mayor que la 1ª y tope de 800 km/s.
-- **Líneas anchas**: 1–3 componentes (gaussianas o lorentzianas), **el mismo número en Hα y Hβ**; Hα/Hβ ancha libre
-  entre 2 y 10, con `F(Hβ_b) = F(Hα_b)/r_b`.
+- **Líneas delgadas** (Hβ, [O III] λλ4959,5007, Hα, [N II] λλ6548,6584, [S II] λλ6716,6731, [O I] λλ6300,6364): un FWHM y un desplazamiento en velocidad comunes. Cocientes de dobletes fijos: [O III] 5007/4959 = 2.98, [N II] 6584/6548 = 3.05, [O I] 6300/6364 = 3.05. Hα/Hβ delgadas libre entre 2.7 y 4.5 (caso B = 2.86). Opcionalmente una 2ª componente delgada (viento / emisión extendida), con FWHM mayor que la 1ª y tope de 800 km/s.
+- **Líneas anchas**: 1–3 componentes (gaussianas o lorentzianas), **el mismo número en Hα y Hβ**; Hα/Hβ ancha libre entre 2 y 10, con `F(Hβ_b) = F(Hα_b)/r_b`.
 - **FeII** (opcional): plantilla empírica del usuario, ensanchada con una gaussiana y desplazada en velocidad.
 
-Plantillas disponibles: `comun`, `comun_2delgadas`, `dos_anchas`, `feii`, `feii_dos_anchas`, `irregular`
-(ancha lorentziana, sin Hα/[N II] delgadas) y `doble_pico`. Con `PLANTILLA = auto` se prueban de la más simple a la más
-compleja y se acepta la primera que cumple los criterios de calidad; si ninguna, se devuelve la de menor BIC.
+Plantillas disponibles como punto de partida: `comun`, `comun_2delgadas`, `dos_anchas`, `feii`, `feii_dos_anchas`, `irregular` (ancha lorentziana, sin Hα/[N II] delgadas) y `doble_pico`. Con `PLANTILLA = auto` se prueban de la más simple a la más compleja y se acepta la primera que cumple los criterios de calidad; si ninguna, se devuelve la de menor BIC.
 
 ## 3. Calidad (`ajuste.evaluar_calidad`)
 
-Un ajuste es *aceptable* si χ²_red ≤ 2, no hay parámetros críticos (FWHM, desplazamientos) pegados a sus cotas y la
-autocorrelación lag-1 de los residuales es ≤ 0.25. Además se avisa de: píxeles con |residual| > 3σ, error de
-entrada subestimado o sobreestimado (comparando con el ruido pixel a pixel), anchas poco significativas (F/σ < 3) y
-falta de convergencia. `reporte.py` traduce estos avisos en sugerencias de «qué probar».
+Un ajuste es *aceptable* si χ²_red ≤ 2, no hay parámetros críticos (FWHM, desplazamientos) pegados a sus cotas y la autocorrelación lag-1 de los residuales es ≤ 0.25. Además se avisa de: píxeles con |residual| > 3σ, error de entrada subestimado o sobreestimado (comparando con el ruido pixel a pixel), anchas poco significativas (F/σ < 3) y falta de convergencia. `reporte.py` traduce estos avisos en sugerencias de «qué probar».
 
-Los errores de los parámetros salen de la covarianza del ajuste (escalada por χ²_red si es > 1); los de las magnitudes
-derivadas, de un muestreo Monte Carlo de esa covarianza.
+Los errores de los parámetros salen de la covarianza del ajuste (escalada por χ²_red si es > 1); los de las magnitudes derivadas, de un muestreo Monte Carlo de esa covarianza.
 
 ## 4. Magnitudes derivadas (`derivados.py`)
 
@@ -52,15 +42,12 @@ derivadas, de un muestreo Monte Carlo de esa covarianza.
 
 ## 5. Puntos por verificar
 
-Estas relaciones se marcaron en el código como pendientes de contrastar con su fuente original; revísalas antes de
-usar los resultados en una publicación:
+Estas relaciones se marcaron en el código como pendientes de contrastar con su fuente original; revísalas antes de usar los resultados en una publicación:
 
-- La **corrección bolométrica de [O III]** por intervalos de luminosidad (atribuida a Lamastra et al. 2009;
-  `derivados.correccion_bolometrica_oiii`).
+- La **corrección bolométrica de [O III]** por intervalos de luminosidad (atribuida a Lamastra et al. 2009; `derivados.correccion_bolometrica_oiii`).
 - Los **coeficientes de la relación FWHM(Hβ)–FWHM(Hα)** (`a = 1.16×10³`, `b = 0.99`).
 - El **exponente de λL₅₁₀₀ en VP06** (`exp_L_vp06`): VP06 publica 0.50; el valor es configurable.
-- La corrección por **covarianza entre spaxels** (`factor_covarianza`) es un factor global, no una propagación
-  rigurosa de la covarianza del cubo.
+- La corrección por **covarianza entre spaxels** (`factor_covarianza`) es un factor global, no una propagación rigurosa de la covarianza del cubo.
 
 ## 6. Limitaciones
 
