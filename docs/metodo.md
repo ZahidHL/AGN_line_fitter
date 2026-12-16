@@ -19,7 +19,7 @@ Ajuste **conjunto** de Hβ y Hα por mínimos cuadrados (`scipy.optimize.least_s
 - **Líneas anchas**: 1–3 componentes (gaussianas o lorentzianas), **el mismo número en Hα y Hβ**; Hα/Hβ ancha libre entre 2 y 10, con `F(Hβ_b) = F(Hα_b)/r_b`.
 - **FeII** (opcional): plantilla empírica del usuario, ensanchada con una gaussiana y desplazada en velocidad.
 
-Plantillas disponibles como punto de partida: `comun`, `comun_2delgadas`, `dos_anchas`, `feii`, `feii_dos_anchas`, `irregular` (ancha lorentziana, sin Hα/[N II] delgadas) y `doble_pico`. Con `PLANTILLA = auto` se prueban de la más simple a la más compleja y se acepta la primera que cumple los criterios de calidad; si ninguna, se devuelve la de menor BIC.
+Plantillas disponibles como punto de partida: `comun`, `comun_2delgadas`, `dos_anchas`, `feii`, `feii_dos_anchas`, `irregular` (ancha lorentziana, sin Hα/[N II] delgadas) y `doble_pico`. Con `PLANTILLA = auto` se prueban de la más simple a la más compleja y se acepta la que cumple los criterios de calidad; si ninguna, se devuelve la de menor BIC.
 
 ## 3. Calidad (`ajuste.evaluar_calidad`)
 
