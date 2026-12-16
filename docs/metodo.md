@@ -23,7 +23,7 @@ Plantillas disponibles como punto de partida: `comun`, `comun_2delgadas`, `dos_a
 
 ## 3. Calidad (`ajuste.evaluar_calidad`)
 
-Un ajuste es *aceptable* si ${\chi}^2_{red} \leq 2$, no hay parámetros críticos (FWHM, desplazamientos) pegados a sus cotas y la autocorrelación lag-1 de los residuales es $\laq 0.25$. Además se avisa de: píxeles con |residual| > 3$\sigma$, error de entrada subestimado o sobreestimado (comparando con el ruido pixel a pixel), anchas poco significativas $(F/\sigma < 3)$ y falta de convergencia. `reporte.py` traduce estos avisos en sugerencias de «qué probar».
+Un ajuste es *aceptable* si ${\chi}^2_{red} \leq 2$, no hay parámetros críticos (FWHM, desplazamientos) pegados a sus cotas y la autocorrelación lag-1 de los residuales es $\leq 0.25$. Además se avisa de: píxeles con |residual| $> 3 \sigma$, error de entrada subestimado o sobreestimado (comparando con el ruido pixel a pixel), anchas poco significativas $(F/\sigma < 3)$ y falta de convergencia. `reporte.py` traduce estos avisos en sugerencias de «qué probar».
 
 Los errores de los parámetros salen de la covarianza del ajuste (escalada por ${\chi}^2_{red}$ si es $> 1$); los de las magnitudes derivadas, de un muestreo Monte Carlo de esa covarianza.
 
