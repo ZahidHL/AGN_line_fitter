@@ -16,7 +16,7 @@ Ajuste **conjunto** de Hβ y Hα por mínimos cuadrados (`scipy.optimize.least_s
 
 - **Continuo**: polinomio (por defecto grado 1), ley de potencia, constante o anclado en dos puntos.
 - **Líneas delgadas** ($H\beta$, $[O III] \lambda\lambda 4959, 5007$, $H\alpha$, $[N II] \lambda\lambda 6548,6584$, $[S II] \lambda\lambda 6716,6731$, $[O I] \lambda\lambda 6300,6364$): un FWHM y un desplazamiento en velocidad comunes. Cocientes de dobletes fijos: $[O III] 5007/4959 = 2.98$, $[N II] 6584/6548 = 3.05$, $[O I] 6300/6364 = 3.05$. ${H\alpha} / {H\beta}$ delgadas libre entre $2.7$ y $4.5$ (caso $B = 2.86$). Opcionalmente una 2da componente delgada (viento / emisión extendida), con FWHM mayor que la 1ra y tope de $800 \text{km/s}$.
-- **Líneas anchas**: 1–3 componentes (gaussianas o lorentzianas), **el mismo número en $H\alpha$ y $H\beta$**; ${H\alpha} / {H\beta}$ ancha libre entre $2$ y $10$, con `$$F({H\beta}_b) = F({H\alpha}_b)/r_b$$`.
+- **Líneas anchas**: 1–3 componentes (gaussianas o lorentzianas), **el mismo número en $H\alpha$ y $H\beta$**; ${H\alpha} / {H\beta}$ ancha libre entre $2$ y $10$, con $F({H\beta}_b) = F({H\alpha}_b)/r_b$.
 - **FeII** (opcional): plantilla empírica del usuario, ensanchada con una gaussiana y desplazada en velocidad.
 
 Plantillas disponibles como punto de partida: `comun`, `comun_2delgadas`, `dos_anchas`, `feii`, `feii_dos_anchas`, `irregular` (ancha lorentziana, sin $H\alpha/[N II]$ delgadas) y `doble_pico`. Con `PLANTILLA = auto` se prueban de la más simple a la más compleja y se acepta la que cumple los criterios de calidad; si ninguna, se devuelve la de menor BIC.
