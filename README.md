@@ -88,18 +88,9 @@ examples/             archivo de control, configuración y salida de ejemplo
 docs/metodo.md        descripción del modelo y de las relaciones usadas
 ```
 
-## Tests
-
-```bash
-pip install -e ".[dev]"
-pytest
-```
-
-Los tests generan un espectro sintético (continuo + delgadas + ancha, con ruido) y comprueban que el ajuste recupera FWHM y flujos conocidos, que la masa derivada es coherente, y que funcionan el lector de archivos de control, el pipeline completo y la línea de comandos.
-
 ## Limitaciones
 
-Perfiles analíticos simétricos, redshift introducido a mano, plantilla de FeII aportada por el usuario, y varias relaciones empíricas (corrección bolométrica, FWHM Hβ–Hα) que conviene verificar antes de publicar. Detalles y referencias en [`docs/metodo.md`](docs/metodo.md). El modo automático es una heurística: **revisa siempre el ajuste a ojo**.
+Perfiles analíticos simétricos, redshift introducido a mano, plantilla de FeII aportada por el usuario, y varias relaciones empíricas que se recomienda revisar. Detalles y referencias en [`docs/metodo.md`](docs/metodo.md). El modo automático es una heurística: **revisa siempre el ajuste a ojo**.
 
 ## Referencias
 
