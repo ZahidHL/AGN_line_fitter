@@ -1,12 +1,10 @@
 # Datos de entrada
 
-Los archivos FITS **no se versionan** (ver `.gitignore`): pesan decenas o cientos de MB. Colócalos donde indiques
-en el archivo de control (`ESPECTRO`, `LOGCUBE`) o en las carpetas de la configuración (`CARPETA_1D`, `CARPETA_MANGA`).
+Coloca los archivos FITS donde indiques en el archivo de control (`ESPECTRO`, `LOGCUBE`) o en las carpetas de la configuración (`CARPETA_1D`, `CARPETA_MANGA`).
 
 ## 1. Espectros 1D integrados: `<PLATE>-<IFU>_int.fits`
 
-Tabla FITS (BinTable) con el espectro integrado en una apertura del cubo. `agnfit` reconoce, sin distinguir
-mayúsculas, estas columnas:
+Tabla FITS (BinTable) con el espectro integrado en una apertura del cubo. `agnfit` reconoce, sin distinguir mayúsculas, estas columnas:
 
 | Qué | Nombres aceptados |
 |---|---|
@@ -16,8 +14,7 @@ mayúsculas, estas columnas:
 | máscara (0 = bueno) | `MASK`, `FLAG`, `FLAGS` |
 | resolución instrumental | `LSF`, `LSFPOST`, `LSFPRE`, `DISP` |
 
-Si faltan error, máscara o LSF, se toman del LOGCUBE; si tampoco hay cubo, el error se estima del propio espectro
-(segunda diferencia) y se avisa de ello. Palabras clave opcionales del encabezado: `Z`, `NSPAX`, `RADSPAX`, `ORIGFILE`.
+Si faltan error, máscara o LSF, se toman del LOGCUBE; si tampoco hay cubo, el error se estima del propio espectro (segunda diferencia) y se avisa de ello. Palabras clave opcionales del encabezado: `Z`, `NSPAX`, `RADSPAX`, `ORIGFILE`.
 
 > Estos `*_int.fits` los genera un script previo (`qcode.py`) que **no forma parte de este repositorio**. Si tienes
 > espectros de otra procedencia, basta con que cumplan la tabla anterior.
