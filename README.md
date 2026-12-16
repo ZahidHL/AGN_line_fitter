@@ -94,8 +94,6 @@ Perfiles analíticos simétricos, redshift introducido a mano, plantilla de FeII
 
 ## Referencias
 
-<sub>Comprueba volumen y páginas contra la fuente original antes de citarlas.</sub>
-
 - Vestergaard & Peterson 2006, ApJ, 641, 689 — masa del BH con Hβ y λL₅₁₀₀
 - Greene & Ho 2005, ApJ, 630, 122 — masa del BH con Hα
 - Sulentic et al. 2006, A&A, 456, 929 — distancia de luminosidad (aproximación analítica)
