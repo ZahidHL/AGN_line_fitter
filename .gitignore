@@ -1,0 +1,27 @@
+# Datos (los cubos y espectros pesan cientos de MB: no se suben)
+*.fits
+*.fits.gz
+graf/
+ajustes/
+resultados/
+fe_optical*.txt
+feii*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Editores / SO
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Archivos de control del usuario (los de examples/ sí se versionan)
+/*.fit

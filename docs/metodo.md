@@ -1,0 +1,71 @@
+# Método
+
+Descripción de lo que hace `agnfit`, tal como está implementado en `src/agnfit/`.
+
+## 1. Preparación del espectro
+
+1. Se lee el 1D (`io_fits.leer_1d`) y se completa con error, máscara y resolución instrumental del LOGCUBE
+   (`io_fits.completar`). Se avisa si el flujo del 1D no concuerda con el del cubo en la misma apertura.
+2. Se lleva al marco en reposo con el **redshift que da el usuario** (`preproceso.aplicar_redshift`):
+   `λ_rest = λ_obs/(1+z)`, `f_rest = f_obs·(1+z)`.
+3. Se recortan dos ventanas, alrededor de Hβ (por defecto 4700–5150 Å) y de Hα (6250–6850 Å). Si el espectro no cubre
+   una ventana, se ajusta solo la otra.
+
+## 2. Modelo (`modelo.py`, `catalogo.py`)
+
+Ajuste **conjunto** de Hβ y Hα por mínimos cuadrados (`scipy.optimize.least_squares`, con varios reinicios).
+
+- **Continuo**: polinomio (por defecto grado 1), ley de potencia, constante o anclado en dos puntos.
+- **Líneas delgadas** (Hβ, [O III] λλ4959,5007, Hα, [N II] λλ6548,6584, [S II] λλ6716,6731, [O I] λλ6300,6364):
+  un FWHM y un desplazamiento en velocidad comunes. Cocientes de dobletes fijos: [O III] 5007/4959 = 2.98,
+  [N II] 6584/6548 = 3.05, [O I] 6300/6364 = 3.05. Hα/Hβ delgadas libre entre 2.7 y 4.5 (caso B = 2.86).
+  Opcionalmente una 2ª componente delgada (viento / emisión extendida), con FWHM mayor que la 1ª y tope de 800 km/s.
+- **Líneas anchas**: 1–3 componentes (gaussianas o lorentzianas), **el mismo número en Hα y Hβ**; Hα/Hβ ancha libre
+  entre 2 y 10, con `F(Hβ_b) = F(Hα_b)/r_b`.
+- **FeII** (opcional): plantilla empírica del usuario, ensanchada con una gaussiana y desplazada en velocidad.
+
+Plantillas disponibles: `comun`, `comun_2delgadas`, `dos_anchas`, `feii`, `feii_dos_anchas`, `irregular`
+(ancha lorentziana, sin Hα/[N II] delgadas) y `doble_pico`. Con `PLANTILLA = auto` se prueban de la más simple a la más
+compleja y se acepta la primera que cumple los criterios de calidad; si ninguna, se devuelve la de menor BIC.
+
+## 3. Calidad (`ajuste.evaluar_calidad`)
+
+Un ajuste es *aceptable* si χ²_red ≤ 2, no hay parámetros críticos (FWHM, desplazamientos) pegados a sus cotas y la
+autocorrelación lag-1 de los residuales es ≤ 0.25. Además se avisa de: píxeles con |residual| > 3σ, error de
+entrada subestimado o sobreestimado (comparando con el ruido pixel a pixel), anchas poco significativas (F/σ < 3) y
+falta de convergencia. `reporte.py` traduce estos avisos en sugerencias de «qué probar».
+
+Los errores de los parámetros salen de la covarianza del ajuste (escalada por χ²_red si es > 1); los de las magnitudes
+derivadas, de un muestreo Monte Carlo de esa covarianza.
+
+## 4. Magnitudes derivadas (`derivados.py`)
+
+| Magnitud | Cómo se obtiene |
+|---|---|
+| FWHM ancha de Hα / Hβ | FWHM del perfil compuesto de las anchas, corregido en cuadratura por la resolución instrumental |
+| Distancia de luminosidad | aproximación analítica (Sulentic et al. 2006), `H0 = 70` |
+| λL₅₁₀₀ | continuo ajustado a 5100 Å |
+| Masa del agujero negro (VP06) | Vestergaard & Peterson (2006): `log M = 6.91 + log[(FWHM_Hβ/10³)² (λL₅₁₀₀/10⁴⁴)^0.5]` |
+| Masa del agujero negro (GH05) | Greene & Ho (2005), con la FWHM y la luminosidad de Hα |
+| FWHM de Hβ si la Hβ ancha no es significativa | relación empírica con la FWHM de Hα (`derivados.fwhm_hb_desde_ha`) |
+| L_bol | a partir de L[O III] con una corrección bolométrica por intervalos |
+| Razón de Eddington | `L_bol / (1.5×10³⁸ M)` |
+
+## 5. Puntos por verificar
+
+Estas relaciones se marcaron en el código como pendientes de contrastar con su fuente original; revísalas antes de
+usar los resultados en una publicación:
+
+- La **corrección bolométrica de [O III]** por intervalos de luminosidad (atribuida a Lamastra et al. 2009;
+  `derivados.correccion_bolometrica_oiii`).
+- Los **coeficientes de la relación FWHM(Hβ)–FWHM(Hα)** (`a = 1.16×10³`, `b = 0.99`).
+- El **exponente de λL₅₁₀₀ en VP06** (`exp_L_vp06`): VP06 publica 0.50; el valor es configurable.
+- La corrección por **covarianza entre spaxels** (`factor_covarianza`) es un factor global, no una propagación
+  rigurosa de la covarianza del cubo.
+
+## 6. Limitaciones
+
+- Perfiles analíticos (gaussiana/lorentziana); no hay perfiles asimétricos ni Gauss-Hermite.
+- La plantilla de FeII la aporta el usuario y se ajusta con pocos parámetros libres.
+- El redshift se introduce a mano; no se estima a partir de los datos.
+- La heurística del modo automático **no sustituye a la inspección visual** del ajuste.

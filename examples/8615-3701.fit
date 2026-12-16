@@ -1,0 +1,65 @@
+#  Archivo de control del ajuste Hα + Hβ — objeto 8615-3701
+#  Reglas:
+#    · Todo lo que sigue a '#' es un comentario.
+#    · Ejecuta con:  agnfit 8615-3701.fit
+
+# ---------- DATOS ----------
+IFU            = 8615-3701
+REDSHIFT       = 0.06179544
+# ID             = nombre-de-salida       # por defecto = IFU (útil para guardar varias pruebas)
+# COLUMNA_FLUJO  = flux_sum               # flux_sum | flux_mean
+# CARPETA_SALIDA = ajustes
+
+# ---------- MODELO ----------
+# PLANTILLA: auto | comun | comun_2delgadas | dos_anchas | feii | feii_dos_anchas | irregular | doble_pico
+PLANTILLA      = auto
+# SECUENCIA      = comun dos_anchas doble_pico   # solo con PLANTILLA = auto
+# N_ANCHAS           = 1                                # componentes anchas (1-3); igual en Hα y Hβ
+# PERFIL_ANCHA       = gauss                            # gauss | lorentz
+# PERFIL_DELGADAS    = gauss                            # gauss | lorentz
+# N_DELGADAS         = 1                                # 1 o 2 (la 2ª = viento / emisión extendida)
+# FEII               = no                               # si/no: incluye FeII (requiere PLANTILLA_FEII)
+# LINEAS_DELGADAS    = hb oiii ha nii sii oi            # grupos de delgadas: hb oiii ha nii sii oi
+# LINEAS_ANCHAS      = hb ha                            # regiones con componente ancha: hb ha | solo ha | solo hb | ninguna
+# COMPARTIR_FORMA    = si                               # si: un solo ancho/forma para Hα y Hβ; no: independientes
+# RATIO_DELGADAS     = 2.7 4.5                          # cotas de Hα/Hβ de las delgadas (caso B = 2.86)
+# RATIO_DELGADAS_INI = 3.1                              # valor inicial de ese cociente
+# RATIO_ANCHAS       = 2 10                             # cotas de Hα/Hβ de las anchas
+# RATIO_ANCHAS_INI   = 3.5                              # valor inicial de ese cociente
+# FWHM_DELGADAS      = 100 800                          # cotas del FWHM de las delgadas (km/s)
+# DV_DELGADAS_MAX    = 150                              # desplazamiento máximo de las delgadas (km/s); 0 = fijas en reposo
+# DV_N2_MAX          = 800                              # desplazamiento máximo de la 2ª delgada (km/s)
+# DV_ANCHAS_LIM      = -1500 1500 ; -1500 1500 ; -1500 1500 # cotas del desplazamiento de cada ancha (km/s); un par por componente
+# DV_ANCHAS_INI      = 0 0 0                            # desplazamiento inicial de cada ancha (km/s)
+# VENTANA_HB         = 4700 5150                        # intervalo ajustado alrededor de Hβ (Å, reposo)
+# VENTANA_HA         = 6250 6850                        # intervalo ajustado alrededor de Hα (Å, reposo)
+# FWHM_N2_MAX        = 800                              # tope del FWHM de la 2ª delgada (km/s); la tesis: delgadas < 800 (ninguno = sin tope)
+# CONTINUO           = polinomio                        # potencia | constante | polinomio | dos_puntos
+# GRADO_CONTINUO     = 1                                # 0 (constante) o 1 (recta) con dos_puntos; 1-3 con polinomio
+# PUNTOS_CONTINUO_HB = ninguno                          # dos longitudes de onda (Å) para anclar el continuo en Hβ
+# PUNTOS_CONTINUO_HA = ninguno                          # dos longitudes de onda (Å) para anclar el continuo en Hα
+# ANCHO_ANCLAJE      = 10                               # ancho (Å) alrededor de cada punto para calcular mediana del flujo
+
+# ---------- AJUSTE Y FIGURA ----------
+# MODO_APERTURA      = ninguno                          # suma | promedio | ninguno (se deduce de la columna de flujo)
+# RANGO_RESIDUALES   = auto                             # límites del eje Y del panel inferior (dos números) o 'auto' (±5 en sigma)
+# RESIDUALES         = sigma                            # panel inferior: sigma = (datos-modelo)/sigma | flujo = datos-modelo, como la tesis
+# UMBRAL_CHI2RED     = 2                                # chi2 reducido máximo para dar el ajuste por aceptable
+# N_INICIOS          = 3                                # reinicios aleatorios del optimizador
+# PLANTILLA_FEII     = ninguno                          # archivo de la plantilla de FeII (2 columnas: λ reposo, flujo)
+# FWHM_PLANTILLA_FEII = 900                              # FWHM intrínseco de la plantilla de FeII (km/s)
+# FACTOR_COVARIANZA  = 1                                # factor que multiplica el error (spaxels correlacionadas)
+
+# ---------- PARAMETROS ----------
+# PARAM nombre  inicial=<valor>  min=<valor> max=<valor>  fijo=<valor>  atar=<expresión>
+#   (min y max siempre juntos; fijo y atar no se combinan; el primer número sin nombre = inicial)
+# Los flujos (f_*, F_b_*, c0_*, feii_amp_*) van en las unidades del espectro.
+#
+# PARAM  fwhm_n    inicial=350   min=100  max=800
+# PARAM  fwhm_b0   inicial=3500  min=1500 max=6000
+# PARAM  dv_n      fijo=0
+# PARAM  dv_b0     atar=dv_n
+# PARAM  fwhm_b1   atar=2*fwhm_b0
+
+# MASCARA lam1 lam2     (Å, reposo; una línea por intervalo)
+# MASCARA 6540 6552
