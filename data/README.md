@@ -16,8 +16,7 @@ Tabla FITS (BinTable) con el espectro integrado en una apertura del cubo. `agnfi
 
 Si faltan error, máscara o LSF, se toman del LOGCUBE; si tampoco hay cubo, el error se estima del propio espectro (segunda diferencia) y se avisa de ello. Palabras clave opcionales del encabezado: `Z`, `NSPAX`, `RADSPAX`, `ORIGFILE`.
 
-> Estos `*_int.fits` los genera un script previo (`qcode.py`) que **no forma parte de este repositorio**. Si tienes
-> espectros de otra procedencia, basta con que cumplan la tabla anterior.
+> Estos `*_int.fits` los puede generar un script previo que **no forma parte de este repositorio**. Si tienes espectros de otra procedencia, basta con que cumplan la tabla anterior.
 
 ## 2. LOGCUBE original de MaNGA
 
