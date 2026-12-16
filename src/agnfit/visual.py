@@ -9,7 +9,6 @@ import numpy as np
 
 def graficar(m, res, ruta, titulo="", mostrar=False, rango_residuales=None, residuales="sigma",
              mostrar_enmascarados=True):
-    # Paleta Okabe-Ito (alto contraste y apta para daltonismo)
     PALETA = {
         "datos":     "#000000",
         "ajuste":    "#0072B2",
@@ -75,7 +74,6 @@ def graficar(m, res, ruta, titulo="", mostrar=False, rango_residuales=None, resi
         ax.set_title(f"{nombres[r]}", fontsize=10)
         ax.set_xlim(lam_min, lam_max)
 
-        # Modificación 5: Ticks principales y secundarios hacia adentro en los cuatro lados
         ax.minorticks_on()
         ax.tick_params(axis="both", which="both", direction="in", top=True, right=True, labelsize=tick_size)
         ax.tick_params(labelbottom=False)
@@ -91,7 +89,6 @@ def graficar(m, res, ruta, titulo="", mostrar=False, rango_residuales=None, resi
         else:
             ax.tick_params(labelleft=False)
 
-        # Modificación 4: Caja informativa discreta con el IFU en el panel derecho
         if j == n - 1:
             ifu = m.P.get("ifu") or m.P.get("IFU")
             if not ifu and ruta:
@@ -113,7 +110,6 @@ def graficar(m, res, ruta, titulo="", mostrar=False, rango_residuales=None, resi
         else:
             resid = ((reg.flux - tot_pix) / reg.err)[reg.mask]
 
-        # Modificación 3: Banda de ±1σ y líneas de referencia ±3σ en residuales
         if residuales != "flujo":
             axr.axhspan(-1.0, 1.0, color="0.85", alpha=0.55, zorder=0)
             axr.axhline(3.0, color="0.6", linestyle=":", lw=0.6, zorder=1)
@@ -135,7 +131,6 @@ def graficar(m, res, ruta, titulo="", mostrar=False, rango_residuales=None, resi
         axr.set_xlim(lam_min, lam_max)
         axr.set_xlabel(r"Rest wavelength [$\mathrm{\AA}$]")
 
-        # Modificación 5: Ticks hacia adentro en el panel de residuales
         axr.minorticks_on()
         axr.tick_params(axis="both", which="both", direction="in", top=True, right=True, labelsize=tick_size)
 
