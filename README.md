@@ -2,8 +2,6 @@
 
 **Ajuste conjunto de $H\alpha$ + $H\beta$ en AGN tipo 1 (MaNGA) y estimación de la masa del agujero negro.**
 
-*Joint $H\alpha$ + $H\beta$ emission-line fitting of type-1 AGN in MaNGA spectra, with black-hole mass and Eddington-ratio estimates.*
-
 A partir de un espectro 1D integrado de la región nuclear y del LOGCUBE original de [SDSS-IV MaNGA](https://www.sdss4.org/surveys/manga/), `agnfit` ajusta las líneas anchas y delgadas de $H\alpha$ y $H\beta$ a la vez, evalúa automáticamente la calidad del ajuste (y dice qué probar si no es bueno) y calcula FWHM, luminosidades, masa del agujero negro y razón de Eddington con sus errores.
 
 ![Ejemplo de ajuste (datos sintéticos)](docs/images/ejemplo_ajuste_sintetico.png)
@@ -27,7 +25,7 @@ python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\a
 pip install -e .            # añade ".[dev]" si quieres correr los tests
 ```
 
-Requiere Python ≥ 3.9 (numpy, scipy, matplotlib, astropy).
+Requiere Python $\geq 3.9$ (numpy, scipy, matplotlib, astropy).
 
 ## Datos
 
