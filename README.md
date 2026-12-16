@@ -4,9 +4,9 @@
 
 A partir de un espectro 1D integrado de la región nuclear y del LOGCUBE original de [SDSS-IV MaNGA](https://www.sdss4.org/surveys/manga/), `agnfit` ajusta las líneas anchas y delgadas de $H\alpha$ y $H\beta$ a la vez, evalúa automáticamente la calidad del ajuste (y dice qué probar si no es bueno) y calcula FWHM, luminosidades, masa del agujero negro y razón de Eddington con sus errores.
 
-![Ejemplo de ajuste (datos sintéticos)](docs/images/ejemplo_ajuste_sintetico.png)
+![Ejemplo de ajuste (datos sintéticos)](docs/images/ejemplo_ajuste.png)
 
-<sub>Figura de ejemplo con un **espectro sintético** generado en los tests (no es un objeto real): datos en negro, componentes delgadas en verde, ancha en naranja, ajuste total en azul y residuales/σ debajo.</sub>
+<sub>Figura de ejemplo MaNGA 8615-3701: datos en negro, componentes delgadas en verde, ancha en naranja, ajuste total en azul y residuales/σ debajo.</sub>
 
 ## Qué hace
 
