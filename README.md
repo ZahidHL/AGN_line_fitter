@@ -1,6 +1,7 @@
 # agnfit
 
 **Ajuste conjunto de Hα + Hβ en AGN tipo 1 (MaNGA) y estimación de la masa del agujero negro.**
+
 *Joint Hα + Hβ emission-line fitting of type-1 AGN in MaNGA spectra, with black-hole mass and Eddington-ratio estimates.*
 
 A partir de un espectro 1D integrado de la región nuclear y del LOGCUBE original de [SDSS-IV MaNGA](https://www.sdss4.org/surveys/manga/),
