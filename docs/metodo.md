@@ -8,8 +8,7 @@ Descripción de lo que hace `agnfit`, tal como está implementado en `src/agnfit
    (`io_fits.completar`). Se avisa si el flujo del 1D no concuerda con el del cubo en la misma apertura.
 2. Se lleva al marco en reposo con el **redshift que da el usuario** (`preproceso.aplicar_redshift`):
    `λ_rest = λ_obs/(1+z)`, `f_rest = f_obs·(1+z)`.
-3. Se recortan dos ventanas, alrededor de Hβ (por defecto 4700–5150 Å) y de Hα (6250–6850 Å). Si el espectro no cubre
-   una ventana, se ajusta solo la otra.
+3. Se recortan dos ventanas, alrededor de Hβ (por defecto 4700–5150 Å) y de Hα (6250–6850 Å).
 
 ## 2. Modelo (`modelo.py`, `catalogo.py`)
 
