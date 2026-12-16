@@ -25,14 +25,11 @@ python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\a
 pip install -e .            # añade ".[dev]" si quieres correr los tests
 ```
 
-Requiere Python $\geq 3.9$ (numpy, scipy, matplotlib, astropy).
+Requiere Python $\geq$ 3.9 (numpy, scipy, matplotlib, astropy).
 
 ## Datos
 
 Los FITS no se incluyen. Qué formato esperan y de dónde bajar los LOGCUBE de MaNGA: [`data/README.md`](data/README.md).
-
-> Los `*_int.fits` los genera un script previo (`qcode.py`) que **no forma parte de este repositorio**; sirve cualquier
-> tabla FITS que cumpla el formato descrito en `data/README.md`.
 
 ## Uso
 
