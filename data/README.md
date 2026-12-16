@@ -34,5 +34,4 @@ identificador. Las longitudes de onda de MaNGA están en el **vacío** (`medio='
 
 Para las plantillas `feii` y `feii_dos_anchas` hace falta un archivo de texto de **dos columnas**: longitud de onda en
 reposo [Å, escala lineal] y flujo. Se indica con `PLANTILLA_FEII = ruta` y `FWHM_PLANTILLA_FEII` (FWHM intrínseco de la
-plantilla, km/s). La plantilla empírica de Boroson & Green (1992) no se incluye aquí: consulta su licencia y descárgala
-de la fuente original. Sin plantilla, el modo automático omite las plantillas con FeII.
+plantilla, km/s). Sin plantilla, el modo automático omite las plantillas con FeII.
