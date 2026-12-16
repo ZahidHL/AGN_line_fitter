@@ -1,10 +1,10 @@
-# agnfit
+# Ajuste de Lineas de emision de AGN
 
-**Ajuste conjunto de Hα + Hβ en AGN tipo 1 (MaNGA) y estimación de la masa del agujero negro.**
+**Ajuste conjunto de $H\alpha$ + $H\beta$ en AGN tipo 1 (MaNGA) y estimación de la masa del agujero negro.**
 
-*Joint Hα + Hβ emission-line fitting of type-1 AGN in MaNGA spectra, with black-hole mass and Eddington-ratio estimates.*
+*Joint $H\alpha$ + $H\beta$ emission-line fitting of type-1 AGN in MaNGA spectra, with black-hole mass and Eddington-ratio estimates.*
 
-A partir de un espectro 1D integrado de la región nuclear y del LOGCUBE original de [SDSS-IV MaNGA](https://www.sdss4.org/surveys/manga/), `agnfit` ajusta las líneas anchas y delgadas de Hα y Hβ a la vez, evalúa automáticamente la calidad del ajuste (y dice qué probar si no es bueno) y calcula FWHM, luminosidades, masa del agujero negro y razón de Eddington con sus errores.
+A partir de un espectro 1D integrado de la región nuclear y del LOGCUBE original de [SDSS-IV MaNGA](https://www.sdss4.org/surveys/manga/), `agnfit` ajusta las líneas anchas y delgadas de $H\alpha$ y $H\beta$ a la vez, evalúa automáticamente la calidad del ajuste (y dice qué probar si no es bueno) y calcula FWHM, luminosidades, masa del agujero negro y razón de Eddington con sus errores.
 
 ![Ejemplo de ajuste (datos sintéticos)](docs/images/ejemplo_ajuste_sintetico.png)
 
@@ -12,7 +12,7 @@ A partir de un espectro 1D integrado de la región nuclear y del LOGCUBE origina
 
 ## Qué hace
 
-- **Modelo físico con ligaduras**: dobletes de [O III], [N II] y [O I] con cociente fijo; ancho común de las delgadas; Hα/Hβ delgadas y anchas con rangos propios; 1–3 componentes anchas (gauss o lorentz); 2ª delgada (viento); FeII opcional.
+- **Modelo físico con ligaduras**: dobletes de [O III], [N II] y [O I] con cociente fijo; ancho común de las delgadas; $H\alpha/H\beta$ delgadas y anchas con rangos propios; 1–3 componentes anchas (gauss o lorentz); 2da delgada (viento); FeII opcional.
 - **Modo automático**: prueba plantillas de la más simple a la más compleja y se queda con la primera aceptable.
 - **Diagnóstico**: parámetros pegados a sus cotas, residuales con estructura, error de entrada mal estimado, etc., con una sección «Qué probar».
 - **Flujo de trabajo iterativo**: un archivo `<IFU>.fit` por objeto; el mejor ajuste se guarda como un nuevo `.fit` que sirve de punto de partida para el siguiente intento.
@@ -21,7 +21,7 @@ A partir de un espectro 1D integrado de la región nuclear y del LOGCUBE origina
 ## Instalación
 
 ```bash
-git clone https://github.com/<tu-usuario>/agnfit.git
+git clone https://github.com/<tu-usuario>/AGN_line_fitter.git
 cd agnfit
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -e .            # añade ".[dev]" si quieres correr los tests
