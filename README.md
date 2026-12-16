@@ -83,7 +83,6 @@ src/agnfit/
 ├── pipeline.py       flujo completo de un objeto / de un lote
 ├── config.py         valores por defecto del modo por lotes
 └── cli.py            línea de comandos y funciones de entrada
-tests/                espectros sintéticos con parámetros conocidos
 examples/             archivo de control, configuración y salida de ejemplo
 docs/metodo.md        descripción del modelo y de las relaciones usadas
 ```
