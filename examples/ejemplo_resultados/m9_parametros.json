@@ -1,0 +1,102 @@
+{
+  "objeto": {
+    "id": "m9",
+    "redshift": 0.0622,
+    "plantilla": "dos_anchas"
+  },
+  "calidad": {
+    "aceptable": false,
+    "chi2_reducido": 2.942723,
+    "grados_de_libertad": 767,
+    "avisos": [
+      "chi2red=2.94 > 2.0",
+      "5.8% de los píxeles con |residual|>3σ",
+      "residuales con estructura (autocorrelación lag-1: hb=0.52, ha=0.53)"
+    ]
+  },
+  "unidades": {
+    "flujo_de_linea": "1e-17 erg/s/cm2 (los valores de flujo son múltiplos de esta unidad)",
+    "continuo": "1e-17 erg/s/cm2/Å",
+    "anchos_y_velocidades": "km/s",
+    "nota": "Los FWHM de 'parametros_del_ajuste' NO están corregidos por resolución instrumental; los de 'resultados_fisicos' sí (salvo los terminados en _obs)."
+  },
+  "parametros_del_ajuste": {
+    "c0_hb": {"valor": 14.73793, "error": 0.1070388, "unidad": "1e-17 erg/s/cm2/Å", "estado": "libre", "que_es": "Continuo en la longitud de onda de referencia de la región de Hβ"},
+    "a1_hb": {"valor": -0.04765229, "error": 0.009672364, "unidad": "", "estado": "libre", "que_es": "Coeficiente de grado 1 del polinomio del continuo, relativo a c0 (x normalizada de −1 a 1 en la ventana de Hβ)"},
+    "c0_ha": {"valor": 14.78846, "error": 0.07043074, "unidad": "1e-17 erg/s/cm2/Å", "estado": "libre", "que_es": "Continuo en la longitud de onda de referencia de la región de Hα"},
+    "a1_ha": {"valor": 0.01675269, "error": 0.006530187, "unidad": "", "estado": "libre", "que_es": "Coeficiente de grado 1 del polinomio del continuo, relativo a c0 (x normalizada de −1 a 1 en la ventana de Hα)"},
+    "fwhm_n_hb": {"valor": 318.2367, "error": 3.667034, "unidad": "km/s", "estado": "libre", "que_es": "FWHM de las líneas delgadas (región de Hβ)"},
+    "dv_n_hb": {"valor": -96.736, "error": 1.627547, "unidad": "km/s", "estado": "libre", "que_es": "Desplazamiento en velocidad de las líneas delgadas respecto a su longitud de onda en reposo (positivo = hacia el rojo) (región de Hβ)"},
+    "fwhm_n_ha": {"valor": 298.797, "error": 5.914713, "unidad": "km/s", "estado": "libre", "que_es": "FWHM de las líneas delgadas (región de Hα)"},
+    "dv_n_ha": {"valor": -50.68851, "error": 2.101993, "unidad": "km/s", "estado": "libre", "que_es": "Desplazamiento en velocidad de las líneas delgadas respecto a su longitud de onda en reposo (positivo = hacia el rojo) (región de Hα)"},
+    "r_n": {"valor": 5.303243, "error": 0.5854378, "unidad": "", "estado": "libre", "que_es": "Cociente Hα/Hβ de las líneas delgadas (decremento de Balmer; caso B = 2.86)"},
+    "f_hb_n": {"valor": 64.26289, "error": 6.763085, "unidad": "1e-17 erg/s/cm2", "estado": "libre", "que_es": "Flujo de Hβ delgada"},
+    "f_oiii": {"valor": 639.9038, "error": 6.896545, "unidad": "1e-17 erg/s/cm2", "estado": "libre", "que_es": "Flujo de [O III] λ5007 (el de λ4959 es este valor / 2.98)"},
+    "f_nii": {"valor": 348.2733, "error": 9.030585, "unidad": "1e-17 erg/s/cm2", "estado": "libre", "que_es": "Flujo de [N II] λ6584 (el de λ6548 es este valor / 3.05)"},
+    "f_sii1": {"valor": 65.6828, "error": 4.570167, "unidad": "1e-17 erg/s/cm2", "estado": "libre", "que_es": "Flujo de [S II] λ6716"},
+    "f_sii2": {"valor": 79.48894, "error": 4.65448, "unidad": "1e-17 erg/s/cm2", "estado": "libre", "que_es": "Flujo de [S II] λ6731"},
+    "f_oi1": {"valor": 7.535932, "error": 4.103469, "unidad": "", "estado": "libre", "que_es": "Parámetro del modelo"},
+    "f_oi": {"valor": 59.60453, "error": 12.13639, "unidad": "1e-17 erg/s/cm2", "estado": "libre", "que_es": "Flujo de [O I] λ6300 (el de λ6364 es este valor / 3.05)"},
+    "fwhm_b0_hb": {"valor": 2374.558, "error": 133.6776, "unidad": "km/s", "estado": "libre", "que_es": "FWHM de la componente ancha 0 (región de Hβ)"},
+    "dv_b0_hb": {"valor": -324.6823, "error": 40.32164, "unidad": "km/s", "estado": "libre", "que_es": "Desplazamiento en velocidad de la componente ancha 0 (región de Hβ)"},
+    "w_b0_hb": {"valor": 1.0, "unidad": "", "estado": "fijo", "que_es": "Peso relativo de la componente ancha 0 (la 0 vale 1; reparte el flujo total) (región de Hβ)"},
+    "fwhm_b1_hb": {"valor": 5403.387, "error": 417.2789, "unidad": "km/s", "estado": "libre", "que_es": "FWHM de la componente ancha 1 (región de Hβ)"},
+    "dv_b1_hb": {"valor": 1197.959, "error": 335.1502, "unidad": "km/s", "estado": "libre", "que_es": "Desplazamiento en velocidad de la componente ancha 1 (región de Hβ)"},
+    "w_b1_hb": {"valor": 0.7747439, "error": 0.2017263, "unidad": "", "estado": "libre", "que_es": "Peso relativo de la componente ancha 1 (la 0 vale 1; reparte el flujo total) (región de Hβ)"},
+    "fwhm_b0_ha": {"valor": 1769.856, "error": 50.25947, "unidad": "km/s", "estado": "libre", "que_es": "FWHM de la componente ancha 0 (región de Hα)"},
+    "dv_b0_ha": {"valor": -203.0294, "error": 11.86264, "unidad": "km/s", "estado": "libre", "que_es": "Desplazamiento en velocidad de la componente ancha 0 (región de Hα)"},
+    "w_b0_ha": {"valor": 1.0, "unidad": "", "estado": "fijo", "que_es": "Peso relativo de la componente ancha 0 (la 0 vale 1; reparte el flujo total) (región de Hα)"},
+    "fwhm_b1_ha": {"valor": 4245.796, "error": 127.0625, "unidad": "km/s", "estado": "libre", "que_es": "FWHM de la componente ancha 1 (región de Hα)"},
+    "dv_b1_ha": {"valor": -46.37054, "error": 29.2245, "unidad": "km/s", "estado": "libre", "que_es": "Desplazamiento en velocidad de la componente ancha 1 (región de Hα)"},
+    "w_b1_ha": {"valor": 1.227725, "error": 0.1206399, "unidad": "", "estado": "libre", "que_es": "Peso relativo de la componente ancha 1 (la 0 vale 1; reparte el flujo total) (región de Hα)"},
+    "F_b_ha": {"valor": 3495.224, "error": 32.14993, "unidad": "1e-17 erg/s/cm2", "estado": "libre", "que_es": "Flujo total de Hα ancha (suma de todas las componentes anchas)"},
+    "r_b": {"valor": 2.917945, "error": 0.08877889, "unidad": "", "estado": "libre", "que_es": "Cociente Hα/Hβ de las líneas anchas"},
+    "f_ha_n": {"valor": 340.8017, "unidad": "1e-17 erg/s/cm2", "estado": "atado a otros parámetros", "que_es": "Flujo de Hα delgada (no es libre: f_hb_n × r_n)"},
+    "F_b_hb": {"valor": 1197.837, "unidad": "1e-17 erg/s/cm2", "estado": "atado a otros parámetros", "que_es": "Flujo total de Hβ ancha (no es libre: F_b_ha / r_b)"}
+  },
+  "resultados_fisicos": {
+    "z": {"valor": 0.0622, "error": 6.938894e-18, "unidad": "", "que_es": "Corrimiento al rojo usado"},
+    "DL_Mpc": {"valor": 286.377, "error": 5.684342e-14, "unidad": "Mpc", "que_es": "Distancia de luminosidad"},
+    "fwhm_ha_b_obs": {"valor": 2228.624, "error": 33.17437, "unidad": "km/s", "que_es": "FWHM del perfil ancho total de Hα, tal como se mide (sin corregir por resolución instrumental)"},
+    "fwhm_ha_b": {"valor": 2222.862, "error": 33.2605, "unidad": "km/s", "que_es": "FWHM del perfil ancho total de Hα, corregido por resolución instrumental"},
+    "flux_ha_b": {"valor": 3.495224e-14, "error": 3.259737e-16, "unidad": "erg/s/cm2", "que_es": "Flujo de Hα ancha"},
+    "L_ha_b": {"valor": 3.429748e+41, "error": 3.198673e+39, "unidad": "erg/s", "que_es": "Luminosidad de Hα ancha"},
+    "flux_ha_n": {"valor": 3.408017e-15, "error": 1.284326e-16, "unidad": "erg/s/cm2", "que_es": "Flujo de Hα delgada"},
+    "flux_nii6584": {"valor": 3.482733e-15, "error": 8.778878e-17, "unidad": "erg/s/cm2", "que_es": "Flujo de [N II] λ6584"},
+    "flux_oi6300": {"valor": 5.960453e-16, "error": 1.086684e-16, "unidad": "erg/s/cm2", "que_es": "Flujo de [O I] λ6300"},
+    "flux_hb_b": {"valor": 1.197837e-14, "error": 3.319558e-16, "unidad": "erg/s/cm2", "que_es": "Flujo de Hβ ancha"},
+    "fwhm_hb_b_obs": {"valor": 2799.479, "error": 89.43558, "unidad": "km/s", "que_es": "FWHM del perfil ancho total de Hβ, tal como se mide (sin corregir)"},
+    "fwhm_hb_b": {"valor": 2793.926, "error": 89.61661, "unidad": "km/s", "que_es": "FWHM del perfil ancho total de Hβ, corregido por resolución instrumental"},
+    "flux_hb_n": {"valor": 6.426289e-16, "error": 5.899202e-17, "unidad": "erg/s/cm2", "que_es": "Flujo de Hβ delgada"},
+    "flux_oiii5007": {"valor": 6.399038e-15, "error": 6.54301e-17, "unidad": "erg/s/cm2", "que_es": "Flujo de [O III] λ5007 (suma de las dos componentes si hay dos delgadas)"},
+    "log_L_oiii": {"valor": 40.7979, "error": 0.004432703, "unidad": "log10(erg/s)", "que_es": "Luminosidad de [O III] λ5007"},
+    "lambdaL5100": {"valor": 7.096813e+42, "error": 6.866813e+40, "unidad": "erg/s", "que_es": "Luminosidad del continuo a 5100 Å (λL_λ)"},
+    "ratio_ha_hb_n": {"valor": 5.303243, "error": 0.5085634, "unidad": "", "que_es": "Cociente Hα/Hβ de las líneas delgadas"},
+    "fwhm_n_hb": {"valor": 266.4313, "error": 4.505152, "unidad": "km/s", "que_es": "FWHM de las líneas delgadas en la región de Hβ ([O III] λ5007), corregido por resolución"},
+    "fwhm_n_ha": {"valor": 252.4842, "error": 7.064095, "unidad": "km/s", "que_es": "FWHM de las líneas delgadas en la región de Hα ([N II] λ6584), corregido por resolución"},
+    "fwhm_hb_usado": {"valor": 2793.926, "error": 89.61661, "unidad": "km/s", "que_es": "FWHM de Hβ que se usó para la masa VP06"},
+    "origen_fwhm_hb": {"valor": "Hβ_medida", "unidad": "", "que_es": "De dónde sale ese FWHM: medido en Hβ o deducido del de Hα"},
+    "logM_VP06": {"valor": 7.227962, "error": 0.02821551, "unidad": "log10(M/M☉)", "que_es": "Masa del agujero negro, relación VP06 (usa el FWHM de Hβ y λL5100)"},
+    "logM_GH05": {"valor": 6.760064, "error": 0.01399308, "unidad": "log10(M/M☉)", "que_es": "Masa del agujero negro, relación GH05 (usa el FWHM y la luminosidad de Hα)"},
+    "log_Lbol": {"valor": 42.95019, "error": 0.004432703, "unidad": "log10(erg/s)", "que_es": "Luminosidad bolométrica estimada a partir de [O III]"},
+    "logREdd_VP06": {"valor": -2.453863, "error": 0.02869705, "unidad": "log10", "que_es": "Razón de Eddington (L_bol / L_Edd) con la masa VP06"},
+    "logREdd_GH05": {"valor": -1.985965, "error": 0.01490877, "unidad": "log10", "que_es": "Razón de Eddington (L_bol / L_Edd) con la masa GH05"},
+    "hb_ancha_visible": {"valor": true, "unidad": "", "que_es": "¿La Hβ ancha es significativa? Si no, la masa usa el FWHM deducido de Hα"}
+  },
+  "ajustes_usuario": {
+    "plantilla": "dos_anchas",
+    "cambios": {
+      "perfil_ancha": "gauss",
+      "perfil_delgadas": "gauss",
+      "n_delgadas": 1,
+      "compartir_forma": false,
+      "ratio_delgadas": [
+        2.7,
+        20.0
+      ],
+      "continuo": "polinomio",
+      "grado_continuo": 1,
+      "ifu": "8615-3701"
+    }
+  }
+}
